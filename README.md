@@ -60,7 +60,7 @@ bun create rr-bun-tauri my-app
 bunx github:artemiy-top/react-tauri-boilerplate#master my-app
 ```
 
-Bun сам скачивает репозиторий, устанавливает зависимости пакета и запускает `bin` из `package.json`. Репозиторий публичный: https://github.com/artemiy-top/react-tauri-boilerplate. Механизм проверен на публичном пакете с bin: `bunx github:sindresorhus/public-ip-cli --version` → `5.0.0`.
+Bun сам скачивает репозиторий, устанавливает зависимости пакета и запускает `bin` из `package.json`. Репозиторий публичный: https://github.com/artemiy-top/react-tauri-boilerplate. Команда проверена на нём (см. «Что реально проверено»).
 
 Опции:
 
@@ -251,7 +251,7 @@ src-tauri/
 - AppImage запущен с `DATABASE_URL`: sidecar поднялся на `127.0.0.1:3210`, `/api/health` вернул `bun 1.4.5` и `PostgreSQL 18.6 connected`, SSR-страница с БД отрендерилась в окне Tauri; POST в action через упакованный backend вернул `302` и сохранил запись. Закрытие окна завершило приложение и sidecar.
 - `bun pm pack` собирает `create-rr-bun-tauri-0.1.0.tgz` (545 KiB, 47 файлов), включая `.github/workflows/deploy.yml`, `Dockerfile`, `src-tauri` и скаффолдер.
 - Tarball установлен через `bun add`, затем `bunx create-rr-bun-tauri` сгенерировал проект: имя/identifier/заголовок подставлены, метаданные публикации удалены, `typecheck` и `build` проходят, сервер отвечает на `/api/health`.
-- `bunx github:owner/repo#branch` проверен на публичном репозитории (`bunx github:sindresorhus/public-ip-cli --version` → `5.0.0`). Команда для этого проекта: `bunx github:artemiy-top/react-tauri-boilerplate#master my-app`.
+- `bunx github:artemiy-top/react-tauri-boilerplate#master /tmp/gh-scaffold --no-install --no-git` проверен на публичном репозитории: сгенерирован проект, подставлены `name`/`identifier`, скопированы `.github/workflows/deploy.yml`, `Dockerfile`, `src-tauri`, README из `README.template.md`.
 - `docker build` собирает production-образ 470 MiB. Без `DATABASE_URL` приложение работает; с временным PostgreSQL `scripts/migrate.ts` создаёт схему, `/api/health` показывает `connected`, POST в action сохраняет запись.
 
 Не проверено в этом окружении:
