@@ -9,4 +9,4 @@ packages
 .env.local
 *.tgz
 README.md
-scripts/create.ts
+scripts/scaffold

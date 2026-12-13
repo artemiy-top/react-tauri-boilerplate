@@ -1,8 +1,8 @@
-create table if not exists notes (
-  id integer generated always as identity primary key,
-  title text not null,
-  body text not null default '',
-  created_at timestamptz not null default now()
+CREATE TABLE IF NOT EXISTS notes (
+	id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	title TEXT NOT NULL,
+	body TEXT NOT NULL DEFAULT '',
+	created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-create index if not exists notes_created_at_idx on notes (created_at desc);
+CREATE INDEX IF NOT EXISTS notes_created_at_idx ON notes (created_at DESC);

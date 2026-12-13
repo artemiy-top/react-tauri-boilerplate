@@ -16,17 +16,15 @@
     "bun": ">=1.4.0"
   },
   "bin": {
-    "create-rr-bun-tauri": "./scripts/create.ts"
+    "create-rr-bun-tauri": "./scripts/scaffold/index.ts"
   },
   "files": [
     "app",
     "db",
-    "scripts/build-sidecar.ts",
-    "scripts/create.ts",
-    "scripts/db-setup.ts",
-    "scripts/migrate.ts",
+    "scripts",
     "src-tauri/Cargo.lock",
     "src-tauri/Cargo.toml",
+    "src-tauri/.editorconfig",
     "src-tauri/build.rs",
     "src-tauri/capabilities",
     "src-tauri/icons",
@@ -51,27 +49,27 @@
     "db:migrate": "bun scripts/migrate.ts",
     "db:setup": "bun scripts/db-setup.ts",
     "sidecar:build": "bun scripts/build-sidecar.ts",
-    "scaffold": "bun scripts/create.ts",
+    "scaffold": "bun scripts/scaffold/index.ts",
     "tauri": "tauri"
   },
   "dependencies": {
     "@react-router/fs-routes": "^8.5.4",
+    "dayjs": "^1.11.23",
     "hono": "^4.13.26",
-    "postgres": "^4.3.0",
+    "isbot": "^5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.4",
-    "react-router-hono-server": "^4.2.0",
-    "isbot": "^5"
+    "react-router-hono-server": "^4.2.0"
   },
   "devDependencies": {
     "@react-router/dev": "^8.5.4",
     "@tauri-apps/cli": "^2.13.1",
     "@types/bun": "^1.4.5",
-    "@types/node": "^24.0.0",
+    "@types/node": "26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^5.9.3",
+    "typescript": "7.0.2",
     "vite": "^8.4.2"
   }
 }

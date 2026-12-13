@@ -24,6 +24,7 @@ bun run start        # Bun.serve, PORT (по умолчанию 3000)
 
 ## PostgreSQL
 
+- Драйвер — встроенный `Bun.SQL`, отдельная библиотека не нужна.
 - `DATABASE_URL` читается из окружения; `.env` подхватывается Bun.
 - Схема: `db/schema.sql`; демо-данные: `db/seed.sql`.
 - `bun run db:setup` — схема + сид (локально).
@@ -51,7 +52,7 @@ Workflow `.github/workflows/deploy.yml` собирает Docker-образ и о
 ## Структура
 
 ```text
-app/               React Router routes, Hono server, postgres.js
+app/               React Router routes, Hono server, Bun.SQL
 db/                schema.sql, seed.sql
 scripts/           миграции, db-setup, Tauri sidecar
 src-tauri/         Tauri desktop/Android

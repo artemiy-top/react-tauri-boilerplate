@@ -86,11 +86,31 @@ jobs:
       contents: read
 
     steps:
+      - name: Check deploy configuration
+        id: config
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          if [ -z "${DEPLOY_KEY}" ]; then
+            if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+              echo "::warning::DEPLOY_KEY не задан — деплой пропущен."
+              echo "enabled=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "::error::Не задан секрет DEPLOY_KEY"
+              exit 1
+            fi
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.config.outputs.enabled == 'true'
 
       - uses: docker/setup-buildx-action@v3
+        if: steps.config.outputs.enabled == 'true'
 
       - name: Build image
+        if: steps.config.outputs.enabled == 'true'
         uses: docker/build-push-action@v6
         with:
           context: ${{ inputs.context || '.' }}
@@ -102,6 +122,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Upload and deploy
+        if: steps.config.outputs.enabled == 'true'
         env:
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
           DEPLOY_SERVER: ${{ inputs.server || vars.DEPLOY_SERVER || 'https://deploy.sky-public.ru' }}
