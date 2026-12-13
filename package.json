@@ -1,0 +1,77 @@
+{
+  "name": "create-rr-bun-tauri",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Scaffold a Bun + React Router 8 + Hono + PostgreSQL + Tauri app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/artemiy-top/react-tauri-boilerplate.git"
+  },
+  "homepage": "https://github.com/artemiy-top/react-tauri-boilerplate#readme",
+  "bugs": {
+    "url": "https://github.com/artemiy-top/react-tauri-boilerplate/issues"
+  },
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "bin": {
+    "create-rr-bun-tauri": "./scripts/create.ts"
+  },
+  "files": [
+    "app",
+    "db",
+    "scripts/build-sidecar.ts",
+    "scripts/create.ts",
+    "scripts/db-setup.ts",
+    "scripts/migrate.ts",
+    "src-tauri/Cargo.lock",
+    "src-tauri/Cargo.toml",
+    "src-tauri/build.rs",
+    "src-tauri/capabilities",
+    "src-tauri/icons",
+    "src-tauri/src",
+    "src-tauri/tauri.android.conf.json",
+    "src-tauri/tauri.conf.json",
+    ".github",
+    ".dockerignore",
+    "Dockerfile",
+    "README.md",
+    "README.template.md",
+    "docker-compose.yml",
+    "react-router.config.ts",
+    "tsconfig.json",
+    "vite.config.ts"
+  ],
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "start": "bun ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc --noEmit",
+    "db:migrate": "bun scripts/migrate.ts",
+    "db:setup": "bun scripts/db-setup.ts",
+    "sidecar:build": "bun scripts/build-sidecar.ts",
+    "scaffold": "bun scripts/create.ts",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@react-router/fs-routes": "^8.5.4",
+    "hono": "^4.13.26",
+    "postgres": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.4",
+    "react-router-hono-server": "^4.2.0",
+    "isbot": "^5"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^8.5.4",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}

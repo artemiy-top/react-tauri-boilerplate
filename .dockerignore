@@ -1,0 +1,12 @@
+node_modules
+build
+.react-router
+.git
+.github
+src-tauri
+packages
+.env
+.env.local
+*.tgz
+README.md
+scripts/create.ts
