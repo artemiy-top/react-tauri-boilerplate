@@ -19,8 +19,11 @@
     "create-rr-bun-tauri": "./scripts/scaffold/index.ts"
   },
   "files": [
+    ".editorconfig",
+    ".dockerignore",
     "app",
     "db",
+    "mise.toml",
     "scripts",
     "src-tauri/Cargo.lock",
     "src-tauri/Cargo.toml",

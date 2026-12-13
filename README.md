@@ -80,6 +80,8 @@ docker run --rm -p 3000:3000 -e DATABASE_URL=postgres://app:app@host:5432/app rr
 bunx github:artemiy-top/react-tauri-boilerplate#master my-app
 ```
 
+Bun кэширует git-пакеты: если `master` обновился, а команда запускает старую версию, выполните `bun pm cache rm` или укажите `#<commit>` вместо `#master`.
+
 Или после публикации пакета:
 
 ```bash
