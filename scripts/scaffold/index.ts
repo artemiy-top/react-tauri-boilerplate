@@ -1,3 +1,4 @@
+#!/usr/bin/env bun
 import path from 'node:path';
 import { parseArguments } from './scaffold_options';
 import { fail } from './errors';
