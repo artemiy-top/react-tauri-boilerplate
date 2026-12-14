@@ -5,25 +5,27 @@
 ## Быстрый старт
 
 ```bash
-bun install
-cp .env.example .env
-
-# PostgreSQL необязателен: без него приложение тоже запускается
-docker compose up -d db
-bun run db:setup
-
-bun run dev
+bun run dev          # http://localhost:3000
 ```
 
-Приложение откроется на `http://localhost:3000`.
+`bun run dev` сам поднимает PostgreSQL в Docker, ждёт готовности, применяет схему и сид (`.env` создаётся из `.env.example` при первом запуске). Docker должен быть запущен.
 
-Если база не нужна, пропустите `docker compose` и `db:setup`: страницы будут работать, а на странице заметок появится подсказка, как подключить БД.
+Альтернативы:
+
+```bash
+bun run dev:server   # только dev-сервер, без БД
+docker compose up -d db && bun run db:setup   # поднять БД вручную
+```
+
+Без БД страницы работают, на `/notes` появится подсказка, как подключить БД.
 
 ## Команды
 
 | Команда | Что делает |
 | --- | --- |
-| `bun run dev` | dev-сервер с SSR и HMR |
+| `bun run dev` | Postgres в Docker + схема/сид + dev-сервер (SSR, HMR) |
+| `bun run dev:server` | только dev-сервер, без БД |
+| `bun run db:up` | поднять/дождаться Docker Postgres |
 | `bun run build` | production-сборка |
 | `bun run start` | запуск собранного Bun-сервера |
 | `bun run typecheck` | typegen + проверка TypeScript |

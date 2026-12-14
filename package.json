@@ -44,10 +44,12 @@
     "vite.config.ts"
   ],
   "scripts": {
-    "dev": "react-router dev",
+    "dev": "bun scripts/dev.ts",
+    "dev:server": "react-router dev",
     "build": "react-router build",
     "start": "bun ./build/server/index.js",
     "typecheck": "react-router typegen && tsc --noEmit",
+    "db:up": "bun scripts/dev-db.ts",
     "db:migrate": "bun scripts/migrate.ts",
     "db:setup": "bun scripts/db-setup.ts",
     "sidecar:build": "bun scripts/build-sidecar.ts",

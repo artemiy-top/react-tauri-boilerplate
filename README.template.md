@@ -5,14 +5,16 @@ Bun + React Router 8 (framework mode, SSR) + Hono + PostgreSQL + Tauri 2.
 ## Запуск
 
 ```bash
-bun install
-cp .env.example .env
-
-# PostgreSQL необязателен: без него приложение тоже работает
-docker compose up -d db
-bun run db:setup
-
 bun run dev          # http://localhost:3000
+```
+
+`bun run dev` сам поднимает PostgreSQL в Docker, ждёт готовности, применяет схему и сид и запускает dev-сервер (`.env` создаётся из `.env.example` при первом запуске). Docker должен быть запущен.
+
+Альтернативы:
+
+```bash
+bun run dev:server   # только dev-сервер, без БД
+docker compose up -d db && bun run db:setup   # поднять БД вручную
 ```
 
 Production:
@@ -27,6 +29,7 @@ bun run start        # Bun.serve, PORT (по умолчанию 3000)
 - Драйвер — встроенный `Bun.SQL`, отдельная библиотека не нужна.
 - `DATABASE_URL` читается из окружения; `.env` подхватывается Bun.
 - Схема: `db/schema.sql`; демо-данные: `db/seed.sql`.
+- `bun run db:up` — поднять/дождаться Docker Postgres.
 - `bun run db:setup` — схема + сид (локально).
 - `bun run db:migrate` — только схема (используется в Docker).
 
@@ -54,7 +57,7 @@ Workflow `.github/workflows/deploy.yml` собирает Docker-образ и о
 ```text
 app/               React Router routes, Hono server, Bun.SQL
 db/                schema.sql, seed.sql
-scripts/           миграции, db-setup, Tauri sidecar
+scripts/           dev-скрипты, миграции, db-setup, Tauri sidecar
 src-tauri/         Tauri desktop/Android
 .github/workflows  deploy.yml (sky-deploy)
 Dockerfile         production Bun SSR
