@@ -8,7 +8,7 @@
 bun run dev          # http://localhost:3000
 ```
 
-`bun run dev` сам поднимает PostgreSQL в Docker, ждёт готовности, применяет схему и сид (`.env` создаётся из `.env.example` при первом запуске). Docker должен быть запущен.
+`bun run dev` сам поднимает PostgreSQL в Docker, ждёт готовности, применяет миграции и сид (`.env` создаётся из `.env.example` при первом запуске). Docker должен быть запущен.
 
 Альтернативы:
 
@@ -29,8 +29,10 @@ docker compose up -d db && bun run db:setup   # поднять БД вручну
 | `bun run build` | production-сборка |
 | `bun run start` | запуск собранного Bun-сервера |
 | `bun run typecheck` | typegen + проверка TypeScript |
-| `bun run db:setup` | схема и демо-данные |
-| `bun run db:migrate` | только схема (используется в Docker) |
+| `bun run db:setup` | миграции и демо-данные |
+| `bun run db:migrate` | применить только новые миграции (используется в Docker) |
+| `bun run db:diff` | сравнить локальную БД с миграциями и сгенерировать миграцию-разницу |
+| `bun run db:dump` | дамп схемы `public` из `DATABASE_URL` в `db/dump.sql` |
 | `bun run sidecar:build` | Bun-бинарник для Tauri desktop |
 | `bun run scaffold` | локальный запуск скаффолдера |
 | `bun run tauri` | Tauri CLI |
@@ -40,7 +42,12 @@ docker compose up -d db && bun run db:setup   # поднять БД вручну
 ## PostgreSQL
 
 - Драйвер — встроенный `Bun.SQL`, отдельная библиотека не нужна.
-- Схема лежит в `db/schema.sql`, демо-данные — в `db/seed.sql`.
+- Миграции лежат в `db/migrations/NNNN_name.sql`, демо-данные — в `db/seed.sql`.
+- Применённые миграции и их SHA-256 хранятся в таблице `schema_migrations`. Изменять уже применённый файл нельзя — создайте следующую миграцию.
+- `bun run db:migrate` применяет только новые миграции: ждёт доступности БД, берёт advisory lock, выполняет каждую миграцию в транзакции и проверяет контрольные суммы.
+- `bun run db:setup` применяет миграции и добавляет демо-данные, если таблица `notes` пуста.
+- `bun run db:diff` подключается к существующей БД из `DATABASE_URL`, собирает эталон из всех миграций во временной схеме и генерирует следующую миграцию с разницей (`db/migrations/NNNN_diff.sql`). `--dry-run` печатает SQL без записи файла, `--name <суффикс>` задаёт имя. Скрипт покрывает таблицы, колонки, индексы и constraints; сгенерированный SQL нужно проверить перед применением.
+- `bun run db:dump` сохраняет DDL-схему `public` из существующей БД в `db/dump.sql` (`--output <путь>` меняет файл, `--stdout` печатает в консоль). Данные не дампятся; таблица `schema_migrations` исключается.
 - Строка подключения — `DATABASE_URL` в `.env`.
 - Локальный `docker compose` использует порт `5435`, чтобы не мешать другому PostgreSQL на `5432`.
 
@@ -72,7 +79,7 @@ docker build -t rr-bun-tauri .
 docker run --rm -p 3000:3000 -e DATABASE_URL=postgres://app:app@host:5432/app rr-bun-tauri
 ```
 
-При старте контейнер применяет `db/schema.sql` и запускает Bun-сервер.
+При старте контейнер применяет неприменённые миграции из `db/migrations` и запускает Bun-сервер.
 
 ## Создать новый проект
 
@@ -111,12 +118,13 @@ app/
   components/        компоненты страниц
   server.ts          Hono-сервер и /api/health
 db/
-  schema.sql         схема PostgreSQL
+  migrations/        SQL-миграции (NNNN_name.sql)
   seed.sql           демо-данные
 scripts/
   scaffold/          create-rr-bun-tauri
-  migrate.ts         миграция при старте контейнера
-  db-setup.ts        локальная схема и сид
+  migrate.ts         запуск миграций при старте контейнера
+  db-diff.ts         генерация миграции по разнице с БД
+  db-setup.ts        локальные миграции и сид
   build-sidecar.ts   сборка Bun-sidecar для Tauri
 src-tauri/           desktop/Android оболочка
 .github/workflows/   deploy.yml

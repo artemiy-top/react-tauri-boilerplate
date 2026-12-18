@@ -1,4 +1,5 @@
 import { SQL } from 'bun';
+import { migrateDatabase } from './migrate';
 
 const databaseUrl = Bun.env.DATABASE_URL ?? null;
 
@@ -7,12 +8,11 @@ if (databaseUrl === null) {
 	process.exit(1);
 }
 
-const schema = await Bun.file(new URL('../db/schema.sql', import.meta.url)).text();
 const seed = await Bun.file(new URL('../db/seed.sql', import.meta.url)).text();
 const database = new SQL(databaseUrl);
 
 try {
-	await database.unsafe(schema);
+	await migrateDatabase(databaseUrl);
 
 	const [row] = await database<{ count: number }[]>`
 		SELECT count(*)::int AS count FROM notes
@@ -20,9 +20,9 @@ try {
 
 	if (row.count === 0) {
 		await database.unsafe(seed);
-		console.log('Схема создана, добавлены демо-записи.');
+		console.log('Миграции применены, добавлены демо-записи.');
 	} else {
-		console.log(`Схема в порядке, записей в notes: ${row.count}.`);
+		console.log(`Миграции применены, записей в notes: ${row.count}.`);
 	}
 } finally {
 	await database.close();

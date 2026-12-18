@@ -52,6 +52,8 @@
     "db:up": "bun scripts/dev-db.ts",
     "db:migrate": "bun scripts/migrate.ts",
     "db:setup": "bun scripts/db-setup.ts",
+    "db:diff": "bun scripts/db-diff.ts",
+    "db:dump": "bun scripts/db-dump.ts",
     "sidecar:build": "bun scripts/build-sidecar.ts",
     "scaffold": "bun scripts/scaffold/index.ts",
     "tauri": "tauri"

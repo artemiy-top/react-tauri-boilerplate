@@ -17,7 +17,7 @@ COPY --from=build /app/package.json /app/bun.lock ./
 RUN bun install --frozen-lockfile --production
 
 COPY --from=build /app/build ./build
-COPY --from=build /app/db/schema.sql ./db/schema.sql
+COPY --from=build /app/db/migrations ./db/migrations
 COPY --from=build /app/scripts/migrate.ts ./scripts/migrate.ts
 
 EXPOSE 3000
